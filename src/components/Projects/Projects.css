@@ -1,0 +1,758 @@
+.projects {
+  position: relative;
+  overflow: hidden;
+  padding: 120px 8%;
+  background: #02050b;
+  color: #f4f7fc;
+}
+
+.projects::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.12;
+  background-image:
+    linear-gradient(#168cff12 1px, transparent 1px),
+    linear-gradient(90deg, #168cff12 1px, transparent 1px);
+  background-size: 65px 65px;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 15%,
+    black 85%,
+    transparent
+  );
+}
+
+/* HEADER */
+
+.projects-header,
+.projects-intro,
+.garage-heading,
+.garage-grid,
+.garage-coming,
+.projects-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.projects-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 75px;
+}
+
+.projects-section-code,
+.projects-section-number {
+  color: #168cff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.projects-section-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #168cff55, transparent);
+}
+
+.projects-section-number {
+  color: #71869b;
+}
+
+/* INTRO */
+
+.projects-intro {
+  max-width: 780px;
+  margin-bottom: 75px;
+}
+
+.projects-kicker {
+  color: #168cff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.projects-intro h2 {
+  margin: 18px 0;
+  font-size: clamp(40px, 6vw, 76px);
+  line-height: 1.02;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.projects-intro h2 span {
+  color: #168cff;
+}
+
+.projects-intro p {
+  max-width: 580px;
+  color: #899caf;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* GARAGE HEADING */
+
+.garage-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #168cff35;
+}
+
+.garage-heading > div > span {
+  color: #168cff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.garage-heading h3 {
+  margin-top: 8px;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.garage-counter {
+  color: #71869b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+/* GARAGE GRID */
+
+.garage-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  padding: 35px 0 45px;
+}
+
+/* PROJECT CARD */
+
+.garage-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+
+  background: linear-gradient(145deg, #0b1726, #050b14);
+  border: 1px solid #ffffff12;
+
+  transform: translateY(0);
+
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s ease,
+    box-shadow 0.55s ease;
+}
+
+.garage-card:hover {
+  transform: translateY(-10px);
+
+  border-color: color-mix(in srgb, var(--project-accent) 65%, transparent);
+
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, 0.45),
+    0 0 25px color-mix(in srgb, var(--project-accent) 15%, transparent);
+}
+
+.garage-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px 20px;
+  color: #71869b;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+/* PROJECT IMAGE */
+
+.garage-image {
+  position: relative;
+  height: 270px;
+  overflow: hidden;
+  background: #081321;
+}
+
+.garage-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+
+  transform: scale(1);
+  filter: saturate(0.85);
+
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.6s ease;
+}
+
+.garage-card:hover .garage-image img {
+  transform: scale(1.07);
+  filter: saturate(1.15) brightness(1.08);
+}
+
+.garage-image-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(2, 5, 11, 0.85), transparent 65%);
+}
+
+.garage-image-number {
+  position: absolute;
+  left: 20px;
+  bottom: 15px;
+  color: #ffffff;
+  font-size: 52px;
+  line-height: 1;
+  font-weight: 900;
+  opacity: 0.8;
+}
+
+.garage-image-label {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  color: #d4e3f4;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* PROJECT CONTENT */
+
+.garage-card-content {
+  padding: 25px;
+}
+
+.garage-project-type {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--project-accent);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.garage-project-type > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--project-accent);
+  box-shadow: 0 0 10px var(--project-accent);
+}
+
+.garage-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 15px 0 10px;
+}
+
+.garage-title-row h3 {
+  margin: 0;
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.garage-project-number {
+  color: #52677e;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.garage-card-content > p {
+  min-height: 75px;
+  margin: 0;
+  color: #899caf;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* TECHNOLOGIES */
+
+.garage-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.garage-technologies span {
+  padding: 8px 10px;
+  color: #c4d2e1;
+  background: #ffffff08;
+  border: 1px solid #ffffff15;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* CARD FOOTER */
+
+.garage-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #ffffff12;
+}
+
+.garage-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #899caf;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #f5c542;
+  box-shadow: 0 0 9px #f5c54288;
+}
+
+.garage-inspect-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  color: #ffffff;
+  background: transparent;
+  border: 1px solid var(--project-accent);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.garage-inspect-button:hover {
+  color: #02050b;
+  background: var(--project-accent);
+}
+
+.garage-inspect-button span {
+  font-size: 15px;
+}
+
+/* COMING SOON */
+
+.garage-coming {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 25px;
+  background: #07111f;
+  border: 1px solid #168cff25;
+}
+
+.coming-indicator {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #168cff;
+  box-shadow: 0 0 12px #168cff;
+}
+
+.garage-coming strong {
+  color: #dce7f5;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+.garage-coming p {
+  margin: 7px 0 0;
+  color: #71869b;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.coming-arrow {
+  margin-left: auto;
+  color: #168cff;
+  font-size: 24px;
+}
+
+/* PROJECT FOOTER */
+
+.projects-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 55px;
+  padding-top: 20px;
+  border-top: 1px solid #168cff33;
+  color: #71869b;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+/* PROJECT MODAL */
+
+.project-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow-y: auto;
+
+  background: rgba(0, 4, 10, 0.88);
+  backdrop-filter: blur(8px);
+
+  animation: modalBackdrop 0.25s ease both;
+}
+
+.project-modal {
+  width: min(100%, 700px);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  background: #081321;
+  border: 1px solid color-mix(in srgb, var(--project-accent) 45%, transparent);
+  box-shadow: 0 25px 80px #0009;
+
+  animation: modalEnter 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.project-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 22px;
+  color: var(--project-accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  border-bottom: 1px solid #ffffff12;
+}
+
+.project-modal-close {
+  width: 35px;
+  height: 35px;
+  color: #ffffff;
+  background: #ffffff0c;
+  border: 1px solid #ffffff20;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.project-modal-close:hover {
+  background: #ffffff20;
+}
+
+.project-modal-image {
+  height: 250px;
+  overflow: hidden;
+  background: #050b14;
+}
+
+.project-modal-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.project-modal-content {
+  padding: 28px;
+}
+
+.project-modal-kicker {
+  color: var(--project-accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.project-modal-content h3 {
+  margin: 12px 0;
+  font-size: 38px;
+  font-weight: 900;
+}
+
+.project-modal-content > p {
+  color: #9baabd;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.project-modal-section {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #ffffff15;
+}
+
+.project-modal-section > span {
+  color: var(--project-accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.project-modal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.project-modal-tags span {
+  padding: 9px 12px;
+  color: #dce7f5;
+  background: #ffffff08;
+  border: 1px solid #ffffff15;
+  font-size: 11px;
+}
+
+.project-modal-section ul {
+  display: grid;
+  gap: 12px;
+  padding-left: 20px;
+  color: #a6b5c6;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.project-modal-section li::marker {
+  color: var(--project-accent);
+}
+
+.project-modal-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #ffffff15;
+  color: #71869b;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.project-modal-footer > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* PROJECT LINKS */
+
+.garage-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.garage-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 14px;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  transition: all 0.3s ease !important;
+}
+
+.github-link {
+  color: #dce7f5;
+  background: #ffffff08;
+  border: 1px solid #ffffff25;
+}
+
+.github-link:hover {
+  color: #ffffff !important;
+  background: #ffffff18 !important;
+  border-color: #ffffff80 !important;
+  transform: translateY(-3px) !important;
+}
+
+.demo-link {
+  color: #ffffff;
+  background: var(--project-accent);
+  border: 1px solid var(--project-accent);
+}
+
+.demo-link:hover {
+  color: #ffffff !important;
+  filter: brightness(1.2);
+  transform: translateY(-3px) !important;
+}
+
+.garage-inspect-button {
+  margin-top: 20px;
+}
+
+.project-modal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+/* ANIMATIONS */
+
+@keyframes modalBackdrop {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .garage-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .garage-image {
+    height: 300px;
+  }
+}
+
+@media (max-width: 600px) {
+  .projects {
+    padding: 90px 6%;
+  }
+
+  .projects-header {
+    margin-bottom: 55px;
+  }
+
+  .projects-intro {
+    margin-bottom: 55px;
+  }
+
+  .garage-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .garage-image {
+    height: 220px;
+  }
+
+  .garage-card-content {
+    padding: 20px;
+  }
+
+  .garage-card-content > p {
+    min-height: 0;
+  }
+
+  .garage-coming {
+    padding: 18px;
+  }
+
+  .garage-coming strong {
+    font-size: 9px;
+  }
+
+  .garage-coming p {
+    font-size: 8px;
+    line-height: 1.6;
+  }
+
+  .projects-footer {
+    flex-direction: column;
+  }
+
+  .project-modal-backdrop {
+    padding: 10px;
+  }
+
+  .project-modal {
+    max-height: calc(100vh - 20px);
+  }
+
+  .project-modal-content {
+    padding: 20px;
+  }
+
+  .project-modal-image {
+    height: 190px;
+  }
+
+  .project-modal-content h3 {
+    font-size: 30px;
+  }
+
+  .project-modal-footer {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 500px) {
+  .garage-card-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .garage-actions {
+    width: 100%;
+  }
+
+  .garage-link {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garage-card,
+  .garage-image img,
+  .garage-inspect-button,
+  .project-modal-backdrop,
+  .project-modal {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+

@@ -1,0 +1,334 @@
+
+/* ========================================
+   NAVBAR
+======================================== */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+
+  width: 100%;
+  height: 82px;
+
+  background: rgba(2, 5, 11, 0.92);
+  border-bottom: 1px solid rgba(22, 140, 255, 0.18);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.navbar-container {
+  position: relative;
+  width: 100%;
+  max-width: 1600px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 8%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ========================================
+   BRAND
+======================================== */
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.brand-symbol {
+  display: grid;
+  place-items: center;
+
+  width: 38px;
+  height: 38px;
+
+  color: #ffffff;
+  background: #0869d9;
+  border: 1px solid #168cff;
+
+  font-size: 15px;
+  font-weight: 900;
+  font-style: italic;
+}
+
+.brand-divider {
+  width: 1px;
+  height: 30px;
+  background: #168cff55;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.brand-text small {
+  color: #168cff;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+/* ========================================
+   DESKTOP MENU
+======================================== */
+
+.navbar-menu {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar-link {
+  position: relative;
+  padding: 12px 15px;
+
+  color: #8a9bad;
+  text-decoration: none;
+
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+
+  transition:
+    color 0.25s ease,
+    background 0.25s ease;
+}
+
+.navbar-link::after {
+  content: "";
+  position: absolute;
+  left: 15px;
+  right: 15px;
+  bottom: 4px;
+
+  height: 2px;
+  background: #168cff;
+
+  transform: scaleX(0);
+  transform-origin: center;
+
+  transition: transform 0.25s ease;
+}
+
+.navbar-link:hover,
+.navbar-link.active {
+  color: #ffffff;
+}
+
+.navbar-link:hover::after,
+.navbar-link.active::after {
+  transform: scaleX(1);
+}
+
+/* ========================================
+   STATUS
+======================================== */
+
+.navbar-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: #8a9bad;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.navbar-status-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: #168cff;
+  box-shadow: 0 0 9px #168cff;
+}
+
+/* ========================================
+   MOBILE TOGGLE
+======================================== */
+
+.navbar-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+
+  width: 42px;
+  height: 42px;
+
+  background: transparent;
+  border: 1px solid #168cff55;
+  cursor: pointer;
+}
+
+.navbar-toggle span {
+  display: block;
+  width: 19px;
+  height: 2px;
+  margin: 0 auto;
+
+  background: #168cff;
+
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.navbar-toggle.open span:first-child {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.navbar-toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar-toggle.open span:last-child {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ========================================
+   MOBILE MENU
+======================================== */
+
+.navbar-mobile {
+  display: none;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1050px) {
+  .navbar-container {
+    padding: 0 5%;
+  }
+
+  .navbar-menu {
+    gap: 0;
+  }
+
+  .navbar-link {
+    padding: 12px 10px;
+    font-size: 9px;
+  }
+
+  .navbar-status {
+    font-size: 7px;
+  }
+}
+
+@media (max-width: 800px) {
+  .navbar {
+    height: 72px;
+  }
+
+  .navbar-menu,
+  .navbar-container > .navbar-status {
+    display: none;
+  }
+
+  .navbar-toggle {
+    display: flex;
+  }
+
+  .navbar-mobile {
+    position: absolute;
+    top: 72px;
+    left: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+
+    width: 100%;
+    padding: 12px 6% 25px;
+
+    background: rgba(2, 5, 11, 0.98);
+    border-bottom: 1px solid #168cff40;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease,
+      visibility 0.25s ease;
+  }
+
+  .navbar-mobile.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .navbar-mobile > a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 17px 10px;
+
+    color: #8a9bad;
+    border-bottom: 1px solid #ffffff0c;
+
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+
+    transition: color 0.2s ease;
+  }
+
+  .navbar-mobile > a span {
+    color: #168cff;
+    font-size: 9px;
+  }
+
+  .navbar-mobile > a:hover,
+  .navbar-mobile > a.active {
+    color: #ffffff;
+  }
+
+  .mobile-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 22px;
+
+    color: #8a9bad;
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar *,
+  .navbar-mobile {
+    transition: none !important;
+  }
+}
